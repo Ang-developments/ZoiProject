@@ -1,0 +1,593 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ZOI Hotel — Paros</title><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#ffffff;color:#24261e;font-family:Arial,sans-serif;padding:24px}main{overflow:hidden;background:#ffffff}a,button{color:inherit}a{text-decoration:none}button{cursor:pointer;background:transparent;border:1px solid currentColor;border-radius:30px;padding:12px 20px;font:10px Arial;letter-spacing:1.5px}header{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:22px 3%;border-bottom:1px solid #ffffff30;z-index:3;font-size:10px;letter-spacing:2px}header button{border:0;padding:0}.logo{letter-spacing:7px;font-size:15px}nav{display:none;position:absolute;top:65px;left:3%;background:#ffffff;color:#333;padding:25px;min-width:180px}nav.open{display:grid;gap:20px}.hero{position:relative;min-height: min(85svh,850px);display:grid;place-items:center;text-align:center;color:#fff;background:linear-gradient(#171a16a0,#171a1640,#171a1680),none center/cover}.hero h1{font:400 clamp(50px,8vw,130px)/1 Georgia,serif;letter-spacing:-.05em;margin:0 0 35px}.booking{display:flex;justify-content:center;align-items:end;gap:18px;flex-wrap:wrap}.booking label{text-align:left;font-size:10px;display:grid;gap:7px}.booking input,.booking select{color:inherit;background:transparent;border:0;border-bottom:1px solid #ffffff80;padding:8px 0;font:12px Arial;max-width:145px;color-scheme:dark}.booking option{background:#363b2c}.hero-note{position:absolute;bottom:25px;left:15%;right:15%;font-size:11px;line-height:1.5}.meta{display:flex;justify-content:space-between;font-size:9px;letter-spacing:1px;padding:25px 3%;text-transform:uppercase}.editorial{position:relative;min-height:650px;padding-bottom:70px}.photos{display:grid;grid-template-columns:22% 32% 22%;justify-content:space-between;align-items:center;margin-top:65px}.photos img{width:100%;height:100%;object-fit:cover;aspect-ratio: .85}.photos img:nth-child(2){aspect-ratio:1}.headline{position:absolute;top:46%;left:0;right:0;text-align:center;font:400 clamp(45px,8vw,120px)/.86 Georgia,serif;letter-spacing:-.055em;pointer-events:none}.headline span{font-family:Arial;font-weight:300;color:#fff;mix-blend-mode:difference}.caption{width:32%;margin:20px auto;display:flex;gap:15px;align-items:center;font-size:11px;line-height:1.5}.curve{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.3}.rooms{background:#363b2c;color:#f5f0e5;position:relative;padding-bottom:70px}.room-grid{display:grid;grid-template-columns:48% 52%;align-items:center;padding:55px 3% 0;position:relative}.room-grid img{width:100%;aspect-ratio:1.1;object-fit:cover}.room-copy{margin-left:-10%;z-index:1}.room-copy h2{font:400 clamp(40px,6.6vw,105px)/.9 Georgia;letter-spacing:-.05em;margin:0 0 35px}.room-copy h2 span{font-family:Arial;font-weight:300}.room-copy p{font-size:12px;line-height:1.6;max-width:240px;margin-left:20%}.controls{display:flex;justify-content:space-between;padding:20px 3%;width:48%}.detail{padding:90px 8%;border-bottom:1px solid #c9c6bc}.detail h2{font:400 clamp(38px,6vw,85px) Georgia;margin:15px 0}.detail p{font-size:14px;line-height:1.7}footer{text-align:center;padding:65px 20px;background:#363b2c;color:#eee}#result{font-size:12px;min-height:20px} @media(max-width:650px){body{padding:8px}.hero{min-height:85svh}.booking{gap:12px}.hero-note{left:6%;right:6%}.editorial{min-height:460px;padding-bottom:35px}.photos{margin-top:50px;grid-template-columns:23% 43% 23%}.headline{top:43%}.caption{width:80%;margin-top:35px}.room-grid{grid-template-columns:1fr;padding-top:20px}.room-copy{margin:-35px 0 0 5%}.room-copy p{margin-left:0}.controls{width:100%}.meta{font-size:8px}.detail{padding:55px 6%}}
+.hero{isolation:isolate;overflow:hidden}.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;pointer-events:none}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(#171a1666,#171a1633,#171a1677);z-index:-1;pointer-events:none}@media(prefers-reduced-motion:reduce){.hero-video{display:none}}
+.editorial{min-height:0}.experiences{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%;padding:45px 5% 10px;position:relative}.experience:nth-child(2){margin-top:45px}.exp-image{position:relative;overflow:hidden}.exp-image img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .8s,filter .8s;filter:saturate(.65)}.experience:hover img{transform:scale(1.04);filter:saturate(1)}.exp-image span{position:absolute;top:15px;left:12px;color:white;font-size:10px;letter-spacing:1px;text-shadow:0 1px 5px black}.experience h2{font:400 clamp(30px,5vw,75px)/1 Georgia;margin:18px 0 8px;letter-spacing:-.05em}.experience p{font-size:12px;line-height:1.6;min-height:40px}.exp-link{display:inline-block;font-size:9px;letter-spacing:1px;border-bottom:1px solid;padding:8px 0}@media(max-width:650px){.experiences{grid-template-columns:1fr;gap:35px;padding:20px 8%}.experience:nth-child(2){margin-top:0}.exp-image img{aspect-ratio:4/3}.experience p{min-height:0}}
+/* Lift the experience cards across the video boundary. */
+.hero{min-height:min(95svh,950px);padding-bottom:100px}.hero-note{bottom:36px}.editorial{z-index:2;margin-top:0;padding-top:38px}.editorial>.meta{display:none}.experiences{padding-top:0}.experience:nth-child(2){margin-top:32px}.exp-image{box-shadow:0 12px 30px #22251c16}.editorial .curve{top:0;height:100%}
+@media(max-width:650px){.hero{min-height:90svh;padding-bottom:65px}.hero-note{bottom:28px}.editorial{margin-top:0;padding-top:24px}.experiences{padding-top:0}.experience:nth-child(2){margin-top:0}.editorial .curve{top:0;height:100%}}
+
+/* Smaller experience cards, preserving the overlap. */
+.experiences{width:74%;margin-inline:auto;padding-inline:0;gap:5%}.experience h2{font-size:clamp(28px,4vw,60px)}@media(max-width:650px){.experiences{width:76%;padding-inline:0;gap:28px}.experience h2{font-size:34px}}
+
+[hidden]{display:none!important}
+#stay-page{background:#ffffff;min-height:calc(100svh - 48px);padding:0 4% 55px;color:#24261e}
+.stay-nav{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #25251e22;padding:23px 0;font-size:10px;letter-spacing:1.6px}
+.stay-nav .brand{font-size:17px;letter-spacing:5px}
+.stay-heading{text-align:center;padding:35px 0 42px}
+.stay-heading h1{font:400 clamp(46px,7vw,100px)/1 Arial,sans-serif;letter-spacing:-.06em;margin:8px 0 12px}
+.stay-heading p{font-size:11px;letter-spacing:1.4px;margin:0;color:#6b6b5c;text-transform:uppercase}
+.stay-layout{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,70px);align-items:start}
+.room-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gallery-note{grid-column:1/-1;font-size:11px;color:#65665a;margin:0 0 4px;line-height:1.5}
+.room-choice{position:relative;display:block;padding:0;border:0;border-radius:0;text-align:left;overflow:hidden;background:#d9d3c7;font:inherit;letter-spacing:0;outline-offset:3px;isolation:isolate}
+.room-choice img{display:block;width:100%;aspect-ratio:1.48;object-fit:cover;transition:transform .65s ease}
+.room-choice:hover img{transform:scale(1.035)}
+.room-choice:after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,#13170e9c);pointer-events:none}
+.room-choice .room-label{position:absolute;bottom:12px;left:13px;right:13px;z-index:1;display:flex;justify-content:space-between;color:white;font-size:12px;letter-spacing:.7px}
+.room-choice[aria-pressed=true]{outline:2px solid #545b40}
+.room-choice[aria-pressed=true] .room-label:after{content:"Selected";font-size:10px;letter-spacing:0}
+.booking-side{position:sticky;top:24px;padding-top:23px}
+.schedule{background:#ffffff;border-radius:24px;padding:clamp(18px,3vw,40px);box-shadow:0 6px 36px #433e3010}
+.schedule h2{font:400 clamp(24px,3vw,38px)/1.1 Georgia,serif;margin:0 0 9px}
+.schedule #date-summary{font-size:12px;color:#66685b;min-height:18px;margin:0 0 18px}
+.schedule .calendar-top{display:flex;align-items:center;justify-content:space-between;margin:17px 0 12px}
+.calendar-top button{border:0;font:20px Arial;padding:7px 12px;border-radius:50%}
+.calendar-top button:disabled{opacity:.25;cursor:default}
+#month-name{font-weight:500;font-size:14px}
+.weekdays,.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;align-items:center}
+.weekdays{font-size:10px;color:#73746a;margin:0 0 8px}
+.calendar-grid button{border:0;padding:0;aspect-ratio:1;min-width:0;max-height:46px;font-size:12px;letter-spacing:0;border-radius:50%;background:none}
+.calendar-grid button:hover:not(:disabled){background:#d7d9cb}
+.calendar-grid button:disabled{opacity:.28;cursor:default}
+.calendar-grid button.in-range{background:#e1e3d8;border-radius:6px}
+.calendar-grid button.endpoint{background:#343b2b;color:white}
+.calendar-grid button.endpoint:hover{background:#46503a}
+.date-controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 4px}
+.date-controls label,.stay-options label{display:grid;gap:7px;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#68695c;min-width:0}
+.date-controls input,.stay-options select{border:0;border-bottom:1px solid #c5c6b7;background:transparent;padding:9px 0;font:13px Arial;color:#24261e;min-width:0;width:100%}
+.stay-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+#selected-room{font-size:12px;line-height:1.6;margin:14px 0;color:#565849}
+.schedule .submit{width:100%;background:#363b2c;color:white;border:0;border-radius:7px;padding:15px;letter-spacing:1.2px;font-size:11px}
+.schedule .reset{border:0;padding:10px 0;font-size:10px;letter-spacing:0;text-decoration:underline}
+#stay-result{font-size:12px;line-height:1.6;color:#535747;min-height:18px;margin:10px 0 0}
+@media(max-width:750px){#stay-page{padding:0 4% 35px}.stay-nav{font-size:9px}.stay-heading{padding:28px 0}.stay-layout{grid-template-columns:1fr;gap:25px}.booking-side{position:static;padding-top:0;grid-row:1}.room-gallery{gap:8px}.schedule{padding:18px 22px}.calendar-grid button{max-height:45px}.room-choice .room-label{bottom:8px;left:8px;font-size:10px}}
+
+/* Compact right-hand booking panel and a wider room grid. */
+#stay-page{overflow:visible}
+.stay-layout{grid-template-columns:minmax(0,1fr) 320px;gap:clamp(18px,3vw,44px)}
+.room-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gallery-note{margin-bottom:2px}
+#availability-heading{grid-column:1/-1;margin:0 0 2px;font:400 18px Georgia,serif}
+#availability-empty{grid-column:1/-1;padding:35px 0;color:#626556;font-size:14px}
+.booking-side{padding-top:0;top:20px}
+.schedule{padding:21px;border-radius:20px}
+.schedule h2{font-size:25px;margin-bottom:7px}
+.schedule #date-summary{font-size:11px;margin:0 0 9px}
+.schedule .calendar-top{margin:8px 0 8px}
+.calendar-top button{padding:5px 10px}
+.calendar-grid,.weekdays{gap:2px}
+.calendar-grid button{max-height:34px;font-size:12px}
+.date-controls{margin:12px 0 4px;gap:9px}
+.date-controls input,.stay-options select{font-size:12px;padding:7px 0}
+.stay-options{margin:12px 0;gap:9px}
+#selected-room{font-size:11px;margin:10px 0}
+.schedule .submit{padding:12px;font-size:10px}
+.schedule .reset{padding:8px 0}
+#stay-result{font-size:11px;margin-top:6px;min-height:0}
+.booking-preview-note{font-size:10px;color:#68695c;line-height:1.5;margin:10px 0 0;border-top:1px solid #deded5;padding-top:9px}
+@media(min-width:1450px){.stay-layout{grid-template-columns:minmax(0,1fr) 330px}.room-gallery{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:751px) and (max-width:1050px){.stay-layout{grid-template-columns:minmax(0,1fr) 300px;gap:20px}.room-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.schedule{padding:17px}}
+@media(max-width:750px){.stay-layout{grid-template-columns:1fr;gap:24px}.room-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.booking-side{width:100%;max-width:340px;margin:0 auto;position:static}.calendar-grid button{max-height:35px}}
+.exp-image .stay-card-video{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;pointer-events:none;transition:transform .8s,filter .8s;filter:saturate(.65)}.experience:hover .stay-card-video{transform:scale(1.04);filter:saturate(1)}@media(max-width:650px){.exp-image .stay-card-video{aspect-ratio:4/3}}@media(prefers-reduced-motion:reduce){.stay-card-video{display:none!important}.experience:has(.stay-card-video) .exp-image{aspect-ratio:3/4;background-image:url("assets/a4d9c0a6cfdbdf.jpg");background-size:cover;background-position:center}}
+.exp-image .unwind-card-video{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;pointer-events:none;transition:transform .8s,filter .8s;filter:saturate(.65)}.experience:hover .unwind-card-video{transform:scale(1.04);filter:saturate(1)}@media(max-width:650px){.exp-image .unwind-card-video{aspect-ratio:4/3}}@media(prefers-reduced-motion:reduce){.unwind-card-video{display:none!important}.experience:has(.unwind-card-video) .exp-image{aspect-ratio:3/4;background-image:url("assets/ba5c39d39cccda.jpg");background-size:cover;background-position:center}}
+
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:clamp(110px,22%,220px);background:linear-gradient(to bottom,rgba(255,255,255,0) 0%,rgba(255,255,255,.2) 28%,rgba(255,255,255,.72) 70%,#ffffff 100%);z-index:0;pointer-events:none}
+.hero>div{position:relative;z-index:1}
+.hero>.hero-note{position:absolute;color:#35382c;text-shadow:0 1px 5px #ffffff80}
+.exp-image .celebrate-card-video{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;pointer-events:none;transition:transform .8s,filter .8s;filter:saturate(.65)}.experience:hover .celebrate-card-video{transform:scale(1.04);filter:saturate(1)}@media(max-width:650px){.exp-image .celebrate-card-video{aspect-ratio:4/3}}@media(prefers-reduced-motion:reduce){.celebrate-card-video{display:none!important}.experience:has(.celebrate-card-video) .exp-image{aspect-ratio:3/4;background-image:url("assets/0aebab602fa663.jpg");background-size:cover;background-position:center}}
+
+.hero h1.hero-monogram{margin:0 auto 30px;line-height:0;display:block;width:fit-content}
+.hero-monogram img{display:block;width:auto;height:clamp(150px,25vh,245px);max-width:70vw;object-fit:contain;filter:drop-shadow(0 1px 9px #1113)}
+@media(max-width:650px){.hero h1.hero-monogram{margin-bottom:25px}.hero-monogram img{height:clamp(132px,22vh,190px)}}
+
+/* Space the booking search further below the monogram without moving the logo. */
+.hero h1.hero-monogram{margin-bottom:30px}
+.hero #booking{transform:translateY(45px)}
+.hero #result{transform:translateY(45px)}
+@media(max-width:650px){.hero h1.hero-monogram{margin-bottom:25px}.hero #booking,.hero #result{transform:translateY(25px)}}
+.header-monogram{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;line-height:1}.header-monogram img{width:12px;height:16px;object-fit:contain;display:block}.header-monogram span{letter-spacing:5px}@media(max-width:650px){.header-monogram{gap:5px}.header-monogram span{letter-spacing:2px}.header-monogram img{width:10px;height:13px}}
+
+/* Identical navigation composition on every page, contrasting with its background. */
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+header>button{justify-self:start}
+header>.header-monogram{justify-self:center}
+header>a:last-of-type{justify-self:end}
+#stay-page .interior-header{position:relative;inset:auto;margin-inline:-4.347826%;padding:22px 3%;border-bottom:1px solid #25251e22;color:#24261e}
+#stay-page .interior-header .header-monogram img{filter:brightness(0)}
+#stay-page .interior-header nav{box-shadow:0 12px 30px #22251c16}
+
+.zoi-quote{background:#ffffff;display:flex;justify-content:center;align-items:center;padding:clamp(64px,9vw,135px) 7% clamp(62px,8vw,115px);text-align:center;min-height:260px;overflow:hidden}
+.zoi-quote blockquote{margin:0;color:#36382e;font:400 clamp(34px,5.4vw,82px)/1.04 ZOIHand,"Segoe Script",cursive;letter-spacing:-.03em;transform:rotate(-4deg);max-width:960px}
+.zoi-quote blockquote span{display:block}
+.zoi-quote blockquote span+span{margin-left:clamp(0px,4vw,55px)}
+@media(max-width:650px){.zoi-quote{padding:65px 6% 60px;min-height:0}.zoi-quote blockquote{font-size:clamp(29px,7vw,46px);line-height:1.13}.zoi-quote blockquote span+span{margin-left:12px}}
+
+.zoi-quote{padding:clamp(35px,5vw,75px) 7% clamp(40px,6vw,90px);min-height:0}
+.zoi-quote blockquote{transform:none;width:min(100%,560px);margin:0 auto}
+.zoi-quote blockquote img{display:block;width:100%;height:auto}
+@media(max-width:650px){.zoi-quote{padding:35px 5% 40px}.zoi-quote blockquote{width:min(100%,460px)}}
+
+/* Small handwritten note straddling the lower-right video fade. */
+.zoi-quote{position:relative;z-index:2;margin-top:-95px;min-height:0;background:transparent;justify-content:flex-end;padding:0 10% 27px 7%;overflow:visible}
+.zoi-quote blockquote{width:clamp(230px,28vw,380px);margin:0;transform:none}
+.zoi-quote blockquote img{width:100%;height:auto;display:block}
+.hero>.hero-note{left:5%;right:auto;width:42%;text-align:left;bottom:36px}
+@media(max-width:650px){.zoi-quote{margin-top:-55px;padding:0 7% 22px 4%}.zoi-quote blockquote{width:min(65%,255px)}.hero>.hero-note{left:5%;right:5%;width:auto;text-align:center;bottom:65px}}
+
+/* Still, partially monochrome cards; only the active one plays in colour. */
+.experience .exp-image video{filter:grayscale(.78) saturate(.8);transition:filter .32s ease,transform .55s ease}
+.experience:hover .exp-image video{filter:grayscale(.78) saturate(.8);transform:none}
+.experience.is-playing .exp-image video{filter:grayscale(0) saturate(1);transform:scale(1.025)}
+@media(prefers-reduced-motion:reduce){.experience .exp-image video{transition:none}}
+
+
+.founding-story{background:#fff;padding:clamp(35px,5vw,75px) 7% clamp(70px,8vw,130px);color:#24261e}
+.founding-inner{max-width:970px;margin:auto;display:grid;grid-template-columns:1fr;grid-template-rows:auto auto auto;position:relative}
+.story-heading{display:contents;margin:0}
+.story-heading img{display:block;object-fit:contain;height:auto}
+.story-our{grid-row:1;justify-self:start;width:clamp(205px,31vw,360px);margin:0 0 -12px}
+.founding-copy{grid-row:2;max-width:600px;justify-self:center;text-align:center;padding:0 14px;z-index:1}
+.founding-copy h3{margin:0 0 18px;font:500 12px Arial,sans-serif;letter-spacing:2.2px;text-transform:uppercase}
+.founding-copy p{margin:0;font:400 clamp(15px,1.4vw,20px)/1.65 Arial,sans-serif;letter-spacing:.015em}
+.story-word{grid-row:3;justify-self:end;width:clamp(225px,35vw,425px);margin:-8px 0 0}
+@media(max-width:650px){.founding-story{padding:30px 6% 65px}.founding-copy{padding:0 4px}.founding-copy p{font-size:15px;line-height:1.75}.story-our{width:53%;margin-bottom:4px}.story-word{width:63%;margin-top:7px}.founding-copy h3{margin-bottom:12px}}
+
+/* Softly curved card edges with a subtle floating shadow. */
+.experiences .exp-image{border-radius:16px;box-shadow:0 12px 30px rgba(30,40,47,.15),0 3px 8px rgba(30,40,47,.07);transition:box-shadow .45s ease}
+.experiences .experience:hover .exp-image,.experiences .experience.is-playing .exp-image{box-shadow:0 16px 38px rgba(30,40,47,.2),0 4px 10px rgba(30,40,47,.08)}
+@media(max-width:650px){.experiences .exp-image{border-radius:12px;box-shadow:0 8px 22px rgba(30,40,47,.14)}}
+
+/* A dedicated accommodation editorial immediately beneath the hero. */
+.stay-feature{padding:clamp(35px,5vw,70px) 7% clamp(40px,6vw,82px);background:#fff}
+.stay-editorial{display:grid;grid-template-columns:1.04fr .96fr;gap:clamp(25px,5vw,76px);align-items:center;max-width:980px;margin:auto;padding:clamp(18px,2.4vw,36px);background:#fff;border:1px solid #e8e8e5;box-shadow:0 12px 45px #20281f0a}
+.stay-editorial .stay-editorial-media{overflow:hidden;position:relative;background:#e8e7e2;align-self:stretch}
+.stay-editorial .stay-editorial-media video{display:block;width:100%;height:100%;min-height:0;aspect-ratio:3/4;object-fit:cover}
+.stay-editorial-copy{max-width:320px;width:100%;margin:auto;padding:12px 0}
+.stay-detail-photo{display:block;width:clamp(90px,10vw,128px);aspect-ratio:4/5;object-fit:cover;margin:0 auto 34px}
+.stay-kicker{display:flex;align-items:center;gap:13px;font:400 9px Arial,sans-serif;letter-spacing:1px;color:#42433d}
+.stay-kicker span{height:1px;background:#a0a19a;flex:1}
+.stay-editorial-copy h2{font:400 clamp(29px,3vw,48px)/1.03 Georgia,serif;letter-spacing:-.045em;margin:19px 0}
+.stay-editorial-copy h2 em{font-weight:400;font-size:1.13em}
+.stay-editorial-copy p{font:400 14px/1.65 Georgia,serif;max-width:275px;margin:0 0 25px;color:#5d5e54}
+.stay-feature-link{display:inline-block;font:400 10px Arial,sans-serif;letter-spacing:1.4px;border-bottom:1px solid currentColor;padding-bottom:7px;transition:opacity .25s}
+.stay-editorial:hover .stay-feature-link{opacity:.55}
+.experiences{width:53%;max-width:800px;grid-template-columns:repeat(2,minmax(0,1fr));gap:7%}
+@media(min-width:651px) and (max-width:950px){.stay-feature{padding-inline:5%}.stay-editorial{gap:4%}.stay-detail-photo{margin-bottom:20px}.experiences{width:65%}}
+@media(max-width:650px){.stay-feature{padding:25px 6% 40px}.stay-editorial{grid-template-columns:1fr;gap:24px;padding:14px}.stay-editorial .stay-editorial-media video{aspect-ratio:4/5;height:auto}.stay-editorial-copy{padding:0 13px 15px;max-width:none}.stay-detail-photo{width:80px;margin:0 auto 22px}.stay-editorial-copy h2{font-size:35px}.stay-editorial-copy p{max-width:none}.experiences{width:76%;grid-template-columns:1fr;gap:28px}}
+@media(prefers-reduced-motion:reduce){.stay-editorial .stay-editorial-media{min-height:260px}}
+
+.stay-editorial .stay-editorial-media video,.stay-editorial:hover .stay-editorial-media video{filter:none;transform:none}
+.stay-editorial-copy{align-self:start;margin:clamp(40px,6.8vw,95px) auto 0;padding-top:0}
+.stay-editorial-copy h2{margin-top:22px}
+.stay-feature-link{display:inline-flex;align-items:center;justify-content:center;gap:14px;padding:13px 20px;min-height:44px;border:1px solid #fff9;border-radius:999px;background:linear-gradient(145deg,#dce5e7b5,#f8fbfbe6 45%,#b5c5c6a1);box-shadow:inset 0 1px 2px #fff,inset 0 -2px 6px #9caeb55e,0 6px 15px #455c6324;color:#35464a;font:400 12px Arial,sans-serif;letter-spacing:.15px;transition:box-shadow .3s ease,transform .3s ease,background .3s ease;backdrop-filter:blur(10px)}
+.stay-feature-link span{font-size:15px;line-height:1}
+.stay-editorial:hover .stay-feature-link{opacity:1;transform:translateY(-2px);box-shadow:inset 0 1px 3px #fff,inset 0 -2px 6px #9caeb55e,0 9px 20px #455c6333}
+@media(max-width:650px){.stay-editorial-copy{margin:0 auto;padding:0 13px 15px}}
+@font-face{font-family:ZOIAireStyle;src:url(assets/dbaeda699ab78f.ttf) format('truetype');font-style:normal;font-weight:400;font-display:swap}
+.stay-editorial-copy h2{font-family:ZOIAireStyle,Georgia,serif;font-weight:400;font-size:clamp(35px,4.2vw,57px);line-height:1.04;letter-spacing:-.05em;margin:0 0 24px}
+.stay-editorial-copy h2 em{font-style:normal;font-size:inherit;font-weight:400}
+@media(max-width:650px){.stay-editorial-copy h2{font-size:clamp(35px,9vw,45px)}}
+
+/* Oversized black handwritten words extending past the viewport edges. */
+.founding-story{overflow:hidden;padding-inline:0}
+.founding-inner{max-width:none;width:100%;overflow:visible}
+.story-our,.story-word{filter:brightness(0);max-width:none}
+.story-our{width:clamp(320px,47vw,710px);margin-left:-5.5vw;margin-bottom:-25px}
+.story-word{width:clamp(355px,53vw,790px);margin-right:-6vw;margin-top:-22px}
+.founding-copy{max-width:620px;padding-inline:22px}
+@media(max-width:650px){.story-our{width:77%;margin-left:-9%;margin-bottom:3px}.story-word{width:90%;margin-right:-13%;margin-top:5px}.founding-copy{padding:0 10%;max-width:100%}}
+
+/* Image-led Our Story composition, inspired by an editorial cover. */
+.founding-story{background:#fff;padding:clamp(35px,5vw,70px) 5% clamp(65px,8vw,125px);overflow:hidden}
+.founding-inner{display:block;width:100%;max-width:1120px;margin:auto}
+.story-composition{position:relative;padding-top:clamp(80px,11vw,155px);margin:0 auto}
+.story-photo{width:42%;max-width:470px;margin:0 auto;overflow:hidden;background:#e8e8e4}
+.story-photo img{width:100%;display:block;aspect-ratio:1.75;object-fit:cover;filter:saturate(.75)}
+.story-heading{display:flex;position:absolute;inset:0 0 auto;align-items:flex-start;justify-content:center;gap:0;pointer-events:none}
+.story-heading img{object-fit:contain;filter:brightness(0);height:auto;max-width:none;display:block}
+.story-heading .story-our{width:47%;margin:0 -1% 0 0;transform:translateY(-1%)}
+.story-heading .story-word{width:52%;margin:0 0 0 -1%;transform:translateY(8%)}
+.founding-copy{max-width:520px;margin:24px auto 0;padding:0 8px;text-align:left}
+.founding-copy h3{margin:0 0 12px;font-size:10px;letter-spacing:1.7px}
+.founding-copy p{font-size:clamp(13px,1.15vw,16px);line-height:1.65}
+@media(max-width:650px){.founding-story{padding:30px 5% 60px}.story-composition{padding-top:17vw}.story-photo{width:57%}.story-heading .story-our{width:48%;margin-left:-3%}.story-heading .story-word{width:55%;margin-right:-3%}.founding-copy{padding:0 6%;margin-top:20px}.founding-copy p{font-size:14px;line-height:1.7}}
+
+.founding-inner{max-width:1060px}
+.story-composition{padding-top:clamp(72px,14vw,185px)}
+.story-heading{width:100%;margin:0 auto;inset:0 auto auto 0}
+.story-heading .this-is-zoi{display:block;width:100%;max-width:100%;height:auto;filter:none}
+.story-photo{width:40%;max-width:430px}
+.founding-copy{max-width:430px;margin:17px auto 0;padding:0;text-align:left}
+.founding-copy p{font-size:clamp(12px,1vw,14px);line-height:1.55}
+@media(max-width:650px){.story-composition{padding-top:17vw}.story-photo{width:56%}.founding-copy{padding:0 6%;max-width:420px;margin-top:18px}.founding-copy p{font-size:13px;line-height:1.65}}
+
+#bar-page{--blue:#174eae;background:#fff;min-height:calc(100svh - 48px);overflow:visible;padding:0 4% 70px;color:#222}
+#bar-page .interior-header{position:relative;inset:auto;margin-inline:-4.347826%;padding:22px 3%;border-bottom:1px solid #25251e22;color:#24261e}
+#bar-page .interior-header .header-monogram img{filter:brightness(0)}
+#bar-page .interior-header nav{box-shadow:0 12px 30px #22251c16}
+.bar-intro{max-width:1320px;margin:auto;padding:30px 0 32px}
+.bar-intro-top{display:flex;justify-content:space-between;font:10px Arial;letter-spacing:1.5px;color:#5a5d67}
+.bar-intro h1{font:400 clamp(58px,9vw,126px)/.95 ZOIAireStyle,Georgia,serif;letter-spacing:-.06em;margin:28px 0 9px;color:#1b222a}
+.bar-intro h1 span{color:var(--blue)}.bar-intro>p{font:11px Arial;letter-spacing:2px;color:var(--blue);text-transform:uppercase;margin:0}
+.bar-workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,325px);gap:clamp(20px,4vw,60px);max-width:1320px;margin:auto;align-items:start}
+.bar-menu-panel{min-width:0;border-top:1px solid #174eae55}
+.bar-categories{position:static;display:flex;flex-wrap:wrap;gap:6px;min-width:0;box-shadow:none;padding:17px 0;background:transparent;color:inherit}
+.bar-categories button{padding:10px 13px;border:1px solid #174eae35;border-radius:999px;color:var(--blue);font:12px Arial;letter-spacing:0;transition:background .22s}
+.bar-categories button.active{background:var(--blue);color:white;border-color:var(--blue)}
+.bar-category-header{position:relative;min-height:clamp(160px,24vw,300px);display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:0;overflow:hidden;padding:0 0 13px;border-bottom:1px solid #174eae25}
+.bar-category-header h2{font:400 clamp(38px,5vw,75px)/.94 ZOIAireStyle,Georgia,serif;letter-spacing:-.055em;margin:0;position:relative;z-index:1;overflow-wrap:normal}
+.bar-category-header img{width:100%;height:auto;max-height:300px;object-fit:contain;display:block;mix-blend-mode:multiply}
+.bar-item-list{display:grid;grid-template-columns:1fr}
+.bar-item{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:86px;padding:17px 0;border-bottom:1px solid #174eae20}
+.bar-item h3{font:500 15px Arial;letter-spacing:.1px;color:var(--blue);margin:0 0 7px;text-transform:uppercase}
+.bar-item p{font:12px/1.5 Arial;color:#4f5157;margin:0}
+.bar-item-actions{display:flex;align-items:center;gap:15px;flex-shrink:0}.bar-price{font:400 13px Arial;color:#20242a;white-space:nowrap}
+.bar-stepper{display:flex;align-items:center;gap:8px;color:var(--blue);font-size:12px;white-space:nowrap}.bar-stepper button{border:1px solid #174eae55;border-radius:50%;width:29px;height:29px;padding:0;display:grid;place-items:center;font:17px/1 Arial;color:var(--blue)}.bar-stepper button:disabled{opacity:.3;cursor:default}.bar-stepper button:hover:not(:disabled){background:var(--blue);color:white}
+.bar-small-print{font:11px/1.5 Arial;color:#75777d;margin:19px 0 0}
+.bar-cart{position:sticky;top:24px;padding:22px;border:1px solid #174eae30;border-radius:18px;background:#fff;box-shadow:0 12px 30px #142b5710}
+.bar-cart h2{font:400 25px ZOIAireStyle,Georgia,serif;margin:0 0 22px;display:flex;align-items:center;justify-content:space-between}.bar-cart h2 span{border-radius:50%;background:#eef2fa;color:var(--blue);font:12px Arial;min-width:25px;height:25px;display:grid;place-items:center}
+.bar-empty{font:12px/1.5 Arial;color:#76777e;padding:12px 0 10px}.bar-cart-row{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid #e8ebf3}.bar-cart-info{display:grid;gap:5px;font:12px/1.3 Arial}.bar-cart-info strong{color:var(--blue);font-weight:500}.bar-cart-info span{color:#696c72}.bar-cart-row .bar-stepper{gap:5px}.bar-cart-row .bar-stepper button{width:24px;height:24px;font-size:15px}
+.bar-total{display:flex;justify-content:space-between;margin:20px 0;border-top:1px solid #174eae40;padding-top:15px;font-size:14px}.bar-total strong{color:var(--blue)}
+#bar-order-form{display:grid;gap:8px}#bar-order-form label{font:11px Arial;letter-spacing:.5px;margin-top:6px;color:#494b53}#bar-order-form label small{font-size:10px;letter-spacing:0;color:#7a7a7a}
+#bar-order-form select,#bar-order-form textarea{width:100%;padding:11px;border:1px solid #d5dce9;border-radius:9px;font:13px Arial;background:#fff;color:#252525;resize:vertical}
+.bar-primary,.bar-secondary{display:block;width:100%;padding:13px 15px;border:1px solid var(--blue);border-radius:999px;font:12px Arial;letter-spacing:.5px;cursor:pointer}.bar-primary{background:var(--blue);color:#fff}.bar-primary:disabled{opacity:.42;cursor:default}.bar-secondary{background:#fff;color:var(--blue)}#bar-review{margin-top:11px}.bar-demo-note{font:10px/1.5 Arial;color:#70747e;margin:7px 0 0;text-align:center}
+.bar-dialog{max-width:480px;width:calc(100% - 35px);border:1px solid #d5dce9;border-radius:18px;padding:26px;color:#252525;background:white;box-shadow:0 20px 55px #142b5740}.bar-dialog::backdrop{background:#16334d7a;backdrop-filter:blur(4px)}.bar-dialog h2{font:400 27px ZOIAireStyle,Georgia,serif;margin:0 28px 12px 0}.bar-dialog p,#bar-receipt p{font:12px/1.5 Arial;color:#5f6570}.bar-dialog-close{position:absolute;right:13px;top:12px;border:0;padding:5px;font:23px Arial}.bar-dialog pre,#bar-receipt pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.55 Arial;background:#f2f5fa;padding:14px;border-radius:8px;color:#233b67}.bar-dialog-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bar-dialog .bar-primary{background:#174eae;border-color:#174eae}.bar-dialog .bar-secondary{color:#174eae;border-color:#174eae}#bar-receipt h3{font:500 15px Arial;color:var(--blue)}#bar-receipt .bar-primary{margin-top:8px}
+.bar-mobile-cart{display:none}
+@media(min-width:751px) and (max-width:1050px){.bar-workspace{grid-template-columns:minmax(0,1fr) 270px;gap:20px}.bar-cart{padding:15px}.bar-item-actions{gap:8px}.bar-item h3{font-size:13px}}
+@media(max-width:750px){#bar-page{padding:0 4% 95px}.bar-intro{padding:23px 0 25px}.bar-intro h1{font-size:64px}.bar-workspace{grid-template-columns:1fr;gap:26px}.bar-cart{position:static;padding:20px}.bar-categories{gap:5px}.bar-categories button{font-size:11px;padding:9px 10px}.bar-category-header{min-height:150px;grid-template-columns:1fr 1fr}.bar-category-header h2{font-size:clamp(29px,8vw,48px)}.bar-item{gap:8px;min-height:76px}.bar-item h3{font-size:13px}.bar-item p{font-size:11px}.bar-item-actions{gap:8px;flex-direction:column;align-items:flex-end}.bar-mobile-cart{display:flex;position:fixed;bottom:12px;left:5%;right:5%;align-items:center;justify-content:space-between;background:#174eae;color:white;border:0;border-radius:999px;padding:15px 20px;font:13px Arial;z-index:8;box-shadow:0 6px 20px #0002}.bar-mobile-cart strong{font-weight:500}.bar-dialog{padding:20px}}
+
+.bar-category-header{display:block;min-height:0;padding:24px 0 25px}
+.bar-category-header h2{font-size:clamp(34px,4.4vw,60px)}
+@media(max-width:750px){.bar-category-header{min-height:0;padding:17px 0 20px}.bar-category-header h2{font-size:clamp(29px,8vw,42px)}}
+
+/* Align the story's text block precisely to the photo on all screen sizes. */
+.founding-copy{width:40%;max-width:430px;margin:17px auto 0;padding:0;box-sizing:border-box;text-align:justify}
+.founding-copy p{text-align:justify;text-align-last:left;hyphens:auto}
+@media(max-width:650px){.founding-copy{width:56%;max-width:430px;padding:0;margin:18px auto 0}.founding-copy p{font-size:clamp(11px,3vw,13px);line-height:1.6}}
+#experiences{background:#fff}#experiences .curve{display:none}
+/* Alternating editorial arrangement, with images meeting near the centre. */
+#experiences{background:#fff;padding:22px 0 clamp(32px,5vw,75px)}
+#experiences .experiences{display:flex;flex-direction:column;gap:0;width:min(86%,850px);max-width:850px;margin:0 auto;padding:0}
+#experiences .experience{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,75px);align-items:center;margin:0;min-width:0}
+#experiences .experience .exp-image{width:min(100%,285px);justify-self:end;grid-column:1;grid-row:1}
+#experiences .experience .exp-image video{aspect-ratio:3/4}
+#experiences .experience-copy{grid-column:2;grid-row:1;max-width:285px;padding:8px 0;align-self:center}
+#experiences .experience-copy h2{font:400 clamp(29px,4.2vw,55px)/1.04 ZOIAireStyle,Georgia,serif;letter-spacing:-.055em;margin:0 0 12px}
+#experiences .experience-copy p{font-size:13px;line-height:1.55;min-height:0;margin:0 0 27px}
+#experiences .experience-copy .exp-link{margin:0;padding:0 0 6px}
+#experiences .experience:nth-child(2){margin-top:-14px}
+#experiences .experience:nth-child(2) .exp-image{grid-column:2;justify-self:start;transform:translateX(calc(-1 * clamp(24px,5vw,75px) / 2))}
+#experiences .experience:nth-child(2) .experience-copy{grid-column:1;justify-self:center;max-width:270px}
+@media(min-width:651px){#experiences .experience:first-child .exp-image{transform:translateX(calc(clamp(24px,5vw,75px) / 2))}}
+@media(max-width:650px){#experiences{padding:10px 0 34px}#experiences .experiences{width:90%}#experiences .experience{gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}#experiences .experience .exp-image{width:100%;border-radius:11px}#experiences .experience .exp-image video{aspect-ratio:3/4}#experiences .experience-copy{padding:5px 0}#experiences .experience-copy h2{font-size:clamp(25px,7vw,37px);margin-bottom:9px}#experiences .experience-copy p{font-size:11px;line-height:1.5;margin-bottom:16px}#experiences .experience-copy .exp-link{font-size:8px;letter-spacing:.5px}#experiences .experience:nth-child(2){margin-top:12px}#experiences .experience:nth-child(2) .exp-image{transform:none}}
+
+@media(min-width:651px){#experiences .experience:first-child .experience-copy{transform:translateX(clamp(20px,4vw,65px))}}
+@media(max-width:650px){#experiences .experience:first-child .experience-copy{transform:translateX(9px)}}
+
+/* Mirror both text columns around the central media edge. */
+#experiences .experience .experience-copy{width:min(100%,270px);max-width:270px;justify-self:center;transform:none}
+#experiences .experience:first-child .experience-copy{transform:none}
+@media(max-width:650px){#experiences .experience .experience-copy{width:100%;max-width:270px;transform:none}}
+
+@media(min-width:651px){#experiences .experience:first-child .experience-copy{transform:translateX(clamp(22px,4vw,65px))}}
+@media(max-width:650px){#experiences .experience:first-child .experience-copy{transform:translateX(7px);width:calc(100% - 7px)}}
+
+#experiences .experience .exp-image video,#experiences .experience:hover .exp-image video{filter:none;transform:none}
+
+/* Celebrate has its own cinematic page. */
+.celebration-hero{position:relative;isolation:isolate;overflow:hidden;min-height:calc(100svh - 48px);display:grid;place-items:center;text-align:center;color:#fff;background:#222}
+.celebration-bg,.celebration-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:-3}
+.celebration-bg{z-index:-2}
+.celebration-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.37),rgba(0,0,0,.12) 34%,rgba(0,0,0,.18) 70%,rgba(0,0,0,.31));pointer-events:none}
+.celebration-copy{padding:90px 20px;text-shadow:0 2px 24px #0005}
+.celebration-copy h1{font:400 clamp(65px,12vw,166px)/.95 ZOIAireStyle,Georgia,serif;letter-spacing:-.05em;margin:0 0 20px}
+.celebration-copy p{font-size:clamp(12px,1.3vw,16px);line-height:1.55;margin:0}
+@media(max-width:650px){.celebration-hero{min-height:calc(100svh - 16px)}}
+@media(prefers-reduced-motion:reduce){.celebration-bg{display:none}}
+
+
+/* Compact wedding-editorial typography. */
+.celebration-copy{position:relative;width:min(94%,520px);padding:0;text-shadow:0 1px 14px #0006;transform:translateY(-2vh)}
+.celebration-copy h1{font-family:ZOIAireStyle,Georgia,serif;font-size:clamp(23px,3vw,40px);font-weight:400;line-height:.98;letter-spacing:-.045em;text-transform:uppercase;text-align:center;margin:0;transform:scaleX(.88);transform-origin:center}
+.celebration-copy h1 span{display:block;white-space:nowrap}
+.celebration-caption{position:absolute;bottom:34px;left:8%;right:8%;text-align:center;font:400 clamp(12px,1.3vw,16px)/1.5 ZOIAireStyle,Georgia,serif;text-shadow:0 2px 12px #0008;margin:0}
+@media(max-width:650px){.celebration-copy h1{font-size:clamp(19px,5.4vw,27px)}.celebration-caption{bottom:26px}}
+
+
+/* Minimal celebration questionnaire: one question, one line, one button. */
+.celebration-hero{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:100px 18px 55px;gap:36px}
+.celebration-hero:before{background:linear-gradient(180deg,#0005,#0004 24%,#0007 65%,#0005)}
+.celebration-copy{transform:none;flex:none}
+.celebration-caption{position:absolute;bottom:22px;font-size:12px}
+.zoi-enquiry{width:min(92%,420px);text-align:center;color:#fff;text-shadow:0 1px 12px #0007}
+.zoi-enquiry h2{font:400 clamp(18px,2.1vw,25px)/1.3 ZOIAireStyle,Georgia,serif;margin:0 0 15px;letter-spacing:-.02em}
+.enq-step{animation:enq-appear .3s ease both}
+@keyframes enq-appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.zoi-enquiry input,.zoi-enquiry select{display:block;width:100%;margin:0 auto;min-height:42px;padding:8px 7px;border:0;border-bottom:1px solid #fffc;border-radius:0;background:transparent;color:#fff;font:14px Arial,sans-serif;text-align:center;outline-offset:3px;color-scheme:dark;box-shadow:none}
+.zoi-enquiry input::placeholder{color:#fffB}
+.zoi-enquiry select option{background:#242b2c;color:white}
+.enq-actions{margin-top:19px}
+.enq-forward,.enq-restart{font:12px Arial;letter-spacing:.3px;padding:10px 24px;border:1px solid #fffb;border-radius:999px;background:transparent;color:white;transition:background .2s,color .2s}
+.enq-forward:hover,.enq-restart:hover{background:#fff;color:#202627}
+.enq-error{font-size:12px;color:#fff4af;margin:10px 0 0}
+.enq-thanks p{font-size:13px;line-height:1.55}
+.enq-demo{font-size:11px!important;opacity:.85}
+@media(max-width:650px){.celebration-hero{gap:26px;padding:92px 12px 64px}.zoi-enquiry{width:min(90%,420px)}.celebration-caption{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.enq-step{animation:none}}
+
+/* Match the title typography across the complete questionnaire. */
+.zoi-enquiry,.zoi-enquiry h2,.zoi-enquiry input,.zoi-enquiry select,.zoi-enquiry button,.zoi-enquiry p{font-family:ZOIAireStyle,Georgia,serif}
+.zoi-enquiry h2{font-size:clamp(18px,2.1vw,25px);font-weight:400;text-transform:uppercase;letter-spacing:-.035em;line-height:1.15}
+.zoi-enquiry input,.zoi-enquiry select{font-size:16px;letter-spacing:0}
+.zoi-enquiry button{font-size:15px;letter-spacing:.015em}
+.zoi-enquiry [hidden]{display:none!important}
+.zoi-enquiry input[type=date]{position:relative}
+
+/* Celebrate sample gallery. */
+.celebrate-gallery-button{position:absolute;left:4%;top:50%;transform:translateY(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;padding:0;border:0;border-radius:0;font:400 12px ZOIAireStyle,Georgia,serif;letter-spacing:1px;color:white;text-shadow:0 1px 9px #0009}
+.gallery-orbit{width:63px;height:63px;border:1px solid #fffc;border-radius:50%;display:grid;place-items:center;background:#fff1;backdrop-filter:blur(8px);box-shadow:inset 0 1px 1px #fff5,0 5px 16px #0002;transition:background .25s,transform .25s}
+.gallery-orbit i{display:grid;grid-template-columns:repeat(2,7px);gap:3px;transform:rotate(-8deg)}
+.gallery-orbit i span{width:7px;height:7px;border:1px solid currentColor;border-radius:1px;display:block}
+.celebrate-gallery-button:hover .gallery-orbit{background:#fff3;transform:scale(1.06)}
+
+/* Dedicated gallery view: one shared cinematic background, a distinct route. */
+#celebrate-page.gallery-mode .celebration-hero{justify-content:flex-start;gap:0;min-height:calc(100svh - 48px);padding:105px 24px 60px}
+#celebrate-page.gallery-mode .celebration-bg,#celebrate-page.gallery-mode .celebration-poster{position:fixed;inset:0;width:100vw;height:100svh;object-fit:cover;filter:blur(11px);transform:scale(1.05)}
+#celebrate-page.gallery-mode .celebration-hero:before{position:fixed;inset:0;background:#1119}
+#celebrate-page.gallery-mode .celebration-copy,#celebrate-page.gallery-mode .zoi-enquiry,#celebrate-page.gallery-mode .celebration-caption,#celebrate-page.gallery-mode .celebrate-gallery-button{display:none!important}
+.zoi-gallery-page{width:min(100%,870px);margin:0 auto;text-align:center;color:#fff;position:relative}
+.gallery-page-head{position:relative;display:grid;place-items:center;margin-bottom:27px}
+.gallery-page-head h1{font:400 clamp(29px,4.4vw,47px)/1 ZOIAireStyle,Georgia,serif;text-transform:uppercase;letter-spacing:-.04em;margin:0}
+.gallery-back{position:absolute;left:0;top:50%;transform:translateY(-50%);font:13px ZOIAireStyle,Georgia,serif;color:#fff;border-bottom:1px solid #fff9;padding-bottom:4px}
+.zoi-gallery-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.zoi-gallery-photos button{display:block;width:100%;padding:0;overflow:hidden;border:0;border-radius:0;aspect-ratio:1;background:#ffffff20}
+.zoi-gallery-photos img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.zoi-gallery-photos button:hover img{transform:scale(1.035)}
+.gallery-note{margin:18px 0 0;font:11px Arial,sans-serif;color:#fffd}
+.zoi-gallery-viewer{position:fixed;inset:0;z-index:27;display:grid;place-items:center;background:#111b;backdrop-filter:blur(14px);padding:48px 45px}
+.zoi-gallery-viewer img{max-width:90vw;max-height:86svh;width:auto;height:auto;object-fit:contain;display:block}
+.zoi-gallery-viewer button{position:absolute;color:white;background:#0004;border:1px solid #fff8;border-radius:50%;width:40px;height:40px;padding:0;letter-spacing:0;font:24px Arial;display:grid;place-items:center}
+#zoi-gallery-viewer-close{right:22px;top:22px}
+#zoi-gallery-prev{left:16px;top:50%;transform:translateY(-50%)}
+#zoi-gallery-next{right:16px;top:50%;transform:translateY(-50%)}
+@media(max-width:700px){.celebrate-gallery-button{left:16px;top:auto;bottom:51px;transform:none;font-size:10px;gap:5px}.gallery-orbit{width:43px;height:43px}#celebrate-page.gallery-mode .celebration-hero{padding:90px 8px 40px}.gallery-page-head{margin-bottom:20px}.gallery-back{font-size:11px}.gallery-page-head h1{font-size:30px}.zoi-gallery-photos{gap:3px}.zoi-gallery-viewer{padding:50px 20px}.zoi-gallery-viewer button{width:33px;height:33px}}
+
+
+/* Footer with low-set information, three contact icons, and centered monogram. */
+.zoi-footer{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:0;padding:72px 5.5% 22px;background:#fff;color:#161616;text-align:left;border:0}
+.zoi-footer-info{display:flex;gap:clamp(40px,7vw,100px);align-items:flex-end;margin:0 0 16px 2.4%;font:400 clamp(13px,1.3vw,18px)/1.6 Arial,sans-serif}
+.zoi-footer-info p{margin:0 0 12px}
+.zoi-footer-section-links{display:grid;gap:7px}
+.zoi-footer-section-links a:hover{text-decoration:underline}
+.zoi-footer-cta{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(44px,11%);align-items:center;gap:clamp(12px,3vw,52px);padding-bottom:18px;border-bottom:2px solid #161616}
+.zoi-talk-link{display:block;width:max-content;max-width:100%;padding:0;background:none;border:0;border-radius:0;text-align:left;font:400 clamp(50px,9vw,132px)/.95 Arial,sans-serif;letter-spacing:-.08em;white-space:nowrap}
+.zoi-contact-icons{display:flex;gap:12px;align-items:center;justify-content:center}
+.zoi-contact-icon{width:46px;height:46px;padding:0;border:1px solid #e8e8e8;border-radius:50%;display:grid;place-items:center;transition:background .2s,transform .2s;color:#151515;background:white}
+.zoi-contact-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.zoi-contact-icon:not(:disabled):hover{background:#f1f1f1;transform:translateY(-3px)}
+.zoi-contact-icon:disabled{opacity:1;cursor:default}
+.zoi-talk-arrow{justify-self:end;width:auto;border:0;padding:0;border-radius:0;font:400 clamp(48px,6.3vw,90px)/1 Arial;letter-spacing:0;transition:transform .25s}
+.zoi-talk-arrow:hover{transform:translate(4px,-4px)}
+.zoi-footer-brand{display:inline-flex;align-self:center;align-items:center;gap:12px;font:400 clamp(17px,2.1vw,25px)/1.2 Arial,sans-serif;letter-spacing:5px;margin:20px auto 0}
+.zoi-footer-brand img{width:22px;height:28px;object-fit:contain;filter:brightness(0)}
+.zoi-contact-dialog{border:0;border-radius:0;padding:clamp(23px,5vw,45px);width:min(90%,490px);color:#191919;background:#fff;box-shadow:0 16px 70px #0003}
+.zoi-contact-dialog::backdrop{background:#0007;backdrop-filter:blur(7px)}
+.zoi-contact-dialog h2{font:400 40px/1 ZOIAireStyle,Georgia,serif;margin:0 0 24px;letter-spacing:-.05em}
+.zoi-contact-dialog .zoi-contact-close{position:absolute;top:15px;right:15px;font:22px Arial;border:0;padding:4px}
+.zoi-contact-dialog label{display:block;font:12px Arial;margin:16px 0 0}
+.zoi-contact-dialog input,.zoi-contact-dialog textarea{display:block;width:100%;padding:10px 0;border:0;border-bottom:1px solid #888;border-radius:0;background:transparent;color:inherit;font:14px Arial;resize:vertical}
+.zoi-contact-dialog textarea{min-height:60px}
+.zoi-contact-dialog .contact-send{display:block;margin-top:24px;padding:12px 24px;letter-spacing:0;font:13px Arial}
+.zoi-contact-dialog .contact-notice{font-size:11px;line-height:1.5;color:#555;margin:12px 0 0}
+
+@media(max-width:650px){.zoi-footer{min-height:0;padding:44px 5% 22px}.zoi-footer-info{gap:38px;margin-left:0;margin-bottom:24px;align-items:flex-start;font-size:13px}.zoi-footer-section-links{gap:4px}.zoi-footer-cta{grid-template-columns:1fr auto;gap:14px;padding-bottom:15px}.zoi-talk-link{font-size:clamp(42px,11vw,72px);letter-spacing:-.065em}.zoi-talk-arrow{grid-column:2;grid-row:1;font-size:46px}.zoi-contact-icons{grid-column:1/-1;justify-content:flex-start;gap:9px}.zoi-contact-icon{width:37px;height:37px}.zoi-contact-icon svg{width:19px;height:19px}.zoi-footer-brand{font-size:17px;letter-spacing:3.5px;gap:8px}.zoi-footer-brand img{width:17px;height:22px}}
+</style></head><body><main id="landing-page"><section class="hero" id="home"><video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/a65cee4f8288d8.jpg" aria-hidden="true"><source src="assets/7517169d12371f.mp4" type="video/mp4"></video><header><button id="menu" aria-expanded="false">☰ MENU</button><a class="logo header-monogram" href="#home" aria-label="ZOI Hotel"><span>ZOI</span><img src="assets/47d660eef94317.svg" alt=""><span>HOTEL</span></a><a href="#booking">BOOK NOW</a><nav id="nav"><a href="#story">Our story</a><a href="#rooms">Rooms</a><a href="#bar">Open bar</a><a href="#celebrate">Chapel & garden</a></nav></header><div><h1 class="hero-monogram"><img src="assets/47d660eef94317.svg" alt="ZOI"></h1><form class="booking" id="booking"><label>Check in<input type="date" id="arrival" required></label><label>Check out<input type="date" id="departure" required></label><label>Rooms<select><option>1 room</option><option>2 rooms</option><option>3 rooms</option></select></label><label>Guests<select><option>2 adults</option><option>1 adult</option><option>3 guests</option><option>4 guests</option></select></label><button>LET'S GO ↗</button></form><p id="result" role="status"></p></div><div class="hero-note">PAROS, GREECE · Ten intimate rooms, an open-air bar and a garden for life's most meaningful celebrations.</div></section><section class="stay-feature" aria-labelledby="stay-feature-title"><a class="experience stay-editorial" href="#rooms"><div class="exp-image stay-editorial-media"><video class="stay-card-video" autoplay muted loop playsinline preload="metadata" poster="assets/a4d9c0a6cfdbdf.jpg" aria-hidden="true"><source src="assets/7a594791b0367c.mp4" type="video/mp4"></video></div><div class="stay-editorial-copy"><div class="stay-text"><h2 id="stay-feature-title">The art of<br><em>staying.</em></h2><p>Ten intimate rooms on the island of Paros. A place to awaken slowly, find your own rhythm and make yourself at home beneath the Aegean sky.</p><span class="stay-feature-link">Discover our rooms <span aria-hidden="true">↗</span></span></div></div></a></section><section class="editorial" id="experiences"><div class="meta"><span>ZOI HOTEL · PAROS</span><span>(THE EXPERIENCE)</span><span>01 / DISCOVER</span></div><div class="experiences"><a class="experience" href="#bar"><div class="exp-image"><video class="unwind-card-video" autoplay muted loop playsinline preload="metadata" poster="assets/ba5c39d39cccda.jpg" aria-hidden="true"><source src="assets/47849d2333cc34.mp4" type="video/mp4"></video><span>02 / UNWIND</span></div><div class="experience-copy"><h2>Unwind.</h2><p>The open-air bar.</p><span class="exp-link">EXPLORE THE MENU ↗</span></div></a><a class="experience" href="#celebrate"><div class="exp-image"><video class="celebrate-card-video" autoplay muted loop playsinline preload="metadata" poster="assets/0aebab602fa663.jpg" aria-hidden="true"><source src="assets/0f8db32dbe77fc.mp4" type="video/mp4"></video><span>03 / CELEBRATE</span></div><div class="experience-copy"><h2>Celebrate.</h2><p>The chapel & garden — weddings, baptisms and private events.</p><span class="exp-link">THE CHAPEL & GARDEN ↗</span></div></a></div></section><section class="founding-story" id="story" aria-labelledby="story-title"><div class="founding-inner"><div class="story-composition"><div class="story-photo"><img src="assets/848a9f70d77c29.jpg" alt="Illustrative Aegean island hospitality photograph" loading="lazy"></div><h2 class="story-heading" id="story-title"><img class="this-is-zoi" src="assets/1cd3534d9d8737.webp" alt="This is Zoi" width="2172" height="724"></h2></div><div class="founding-copy"><p>Founded in 2026, ZOI is based on the idea that hospitality is about more than a place to stay. Inspired by Paros and the gentle rhythm of the Aegean, we envisioned an intimate retreat where people can slow down, reconnect and celebrate life. Our ten rooms, open-air bar, chapel and garden bring together the simple pleasures of a Greek island escape and the joy of life’s most meaningful moments. At ZOI, every visit is an invitation to create memories of your own.</p></div></div></section>
+
+<footer class="zoi-footer" id="landing-footer">
+<div class="zoi-footer-info"><p><strong>Find us</strong><br>Paros, Cyclades<br>Greece</p><div class="zoi-footer-section-links" aria-label="Footer navigation"><a href="#rooms">Stay</a><a href="#bar">Unwind</a><a href="#celebrate">Celebrate</a><a href="#story">Our story</a></div></div>
+<div class="zoi-footer-cta">
+<button type="button" class="zoi-talk-link" id="zoi-talk-link" aria-haspopup="dialog">LET'S TALK</button>
+<div class="zoi-contact-icons" aria-label="Contact ZOI">
+<button type="button" class="zoi-contact-icon" aria-label="Instagram — link not yet provided" title="Instagram — link not yet provided" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.8" r=".8" fill="currentColor" stroke="none"/></svg></button>
+<button type="button" class="zoi-contact-icon" id="zoi-email-icon" aria-label="Email enquiry" aria-haspopup="dialog" title="Email enquiry"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg></button>
+<button type="button" class="zoi-contact-icon" aria-label="Phone — number not yet provided" title="Phone — number not yet provided" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 3.1 4.5 4c-1.6.5-1.5 2.4-1.1 4.1 1.4 5.7 6.8 11 12.5 12.5 1.7.4 3.6.5 4.1-1.1l.9-2.7c.2-.5 0-1-.5-1.3l-4.1-2.1c-.4-.2-.9-.1-1.2.2l-1.9 1.8c-2.4-1.2-4.4-3.2-5.6-5.6l1.8-1.9c.3-.3.4-.8.2-1.2L7.5 3.5c-.1-.3-.2-.4-.3-.4Z"/></svg></button>
+</div>
+<button type="button" class="zoi-talk-arrow" id="zoi-talk-arrow" aria-label="Let's talk — open contact enquiry" aria-haspopup="dialog">↗</button>
+</div>
+<a class="zoi-footer-brand" id="zoi-footer-brand" href="#home" aria-label="ZOI Hotel home">ZOI <span>HOTEL</span></a>
+</footer>
+<dialog class="zoi-contact-dialog" id="zoi-contact-dialog" aria-labelledby="zoi-contact-title"><button type="button" class="zoi-contact-close" id="zoi-contact-close" aria-label="Close enquiry">×</button><h2 id="zoi-contact-title">Let's talk.</h2><div id="zoi-contact-fields"><label for="zoi-contact-name">Your name</label><input id="zoi-contact-name" autocomplete="name" required><label for="zoi-contact-email">Email address</label><input id="zoi-contact-email" type="email" autocomplete="email" required><label for="zoi-contact-message">How can we help?</label><textarea id="zoi-contact-message" required></textarea><button type="button" class="contact-send" id="zoi-contact-send">Submit enquiry ↗</button><p class="contact-notice" id="zoi-contact-status" role="status">Preview only — enquiry delivery is not yet connected.</p></div></dialog>
+</main><main id="stay-page" hidden><header class="interior-header"><button id="stay-menu" aria-controls="stay-nav-menu" aria-expanded="false">☰ MENU</button><a class="logo header-monogram" href="#home" aria-label="ZOI Hotel"><span>ZOI</span><img src="assets/47d660eef94317.svg" alt=""><span>HOTEL</span></a><a href="#rooms" id="stay-book-now">BOOK NOW</a><nav id="stay-nav-menu"><a href="#story">Our story</a><a href="#rooms">Rooms</a><a href="#bar">Open bar</a><a href="#celebrate">Chapel & garden</a></nav></header>
+<div class="stay-heading"><p>ZOI HOTEL · PAROS</p><h1>OUR ROOMS</h1><p>Ten intimate island retreats</p></div>
+<div class="stay-layout"><div class="room-gallery" id="room-gallery"><h2 id="availability-heading" aria-live="polite">All 10 rooms</h2><p class="gallery-note">Illustrative photography · Actual room images coming soon.</p><p id="availability-empty" hidden>No rooms match these dates. Try another date range.</p></div>
+<aside class="booking-side"><div class="schedule">
+<h2 id="stay-length">Find your stay</h2><p id="date-summary">Select your arrival and departure.</p>
+<div class="calendar-top"><button id="month-prev" type="button" aria-label="Previous month">‹</button><span id="month-name"></span><button id="month-next" type="button" aria-label="Next month">›</button></div>
+<div class="weekdays"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div><div class="calendar-grid" id="calendar-grid"></div>
+<div class="date-controls"><label>Check in<input type="date" id="stay-in"></label><label>Check out<input type="date" id="stay-out"></label></div>
+<div class="stay-options"><label>Rooms<select id="stay-rooms"><option value="1">1 room</option><option value="2">2 rooms</option><option value="3">3 rooms</option><option value="4">4 rooms</option><option value="5">5 rooms</option><option value="6">6 rooms</option><option value="7">7 rooms</option><option value="8">8 rooms</option><option value="9">9 rooms</option><option value="10">10 rooms</option></select></label><label>Guests<select id="stay-guests"><option value="1">1 guest</option><option value="2" selected>2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option><option value="6">6 guests</option><option value="7">7 guests</option><option value="8">8 guests</option><option value="9">9 guests</option><option value="10">10 guests</option><option value="11">11 guests</option><option value="12">12 guests</option><option value="13">13 guests</option><option value="14">14 guests</option><option value="15">15 guests</option><option value="16">16 guests</option><option value="17">17 guests</option><option value="18">18 guests</option><option value="19">19 guests</option><option value="20">20 guests</option></select></label></div>
+<p id="selected-room">Select a room from the gallery, or choose your dates first.</p><button class="submit" id="stay-submit" type="button">CHECK AVAILABILITY ↗</button><button class="reset" id="clear-dates" type="button">Clear dates</button><p id="stay-result" role="status"></p><p class="booking-preview-note">Demo availability only. Live reservations are not connected.</p></div></aside></div></main><main id="bar-page" hidden><header class="interior-header"><button id="bar-menu-toggle" aria-controls="bar-nav-menu" aria-expanded="false">☰ MENU</button><a class="logo header-monogram" href="#home" aria-label="ZOI Hotel"><span>ZOI</span><img src="assets/47d660eef94317.svg" alt=""><span>HOTEL</span></a><a href="#bar" id="bar-view-order">YOUR ORDER (0)</a><nav id="bar-nav-menu"><a href="#story">Our story</a><a href="#rooms">Rooms</a><a href="#bar">Open bar</a><a href="#celebrate">Chapel & garden</a></nav></header>
+<section class="bar-intro"><div class="bar-intro-top"><a href="#home" class="bar-back">← Back to ZOI</a><span>ZOI · PAROS</span></div><h1>Unwind<span>.</span></h1><p>The open-air bar</p></section>
+<div class="bar-workspace"><section class="bar-menu-panel" aria-label="Bar menu"><nav class="bar-categories" aria-label="Menu categories"><button type="button" data-category="brunch" class="active" aria-pressed="true">Breakfast & Brunch</button><button type="button" data-category="food" aria-pressed="false">Food</button><button type="button" data-category="cocktails" aria-pressed="false">Cocktails</button><button type="button" data-category="desserts" aria-pressed="false">Desserts</button></nav>
+<div class="bar-category-header"><h2 id="bar-category-title">Breakfast &amp; Brunch</h2></div><div class="bar-item-list" id="bar-items"></div><p class="bar-small-print">Sample menu and prices. Please inform our team of any food allergies.</p></section>
+<aside class="bar-cart" id="bar-cart" aria-labelledby="bar-cart-title"><h2 id="bar-cart-title">Your order <span id="bar-cart-count">0</span></h2><div id="bar-cart-items" aria-live="polite"></div><div class="bar-total"><span>Total</span><strong id="bar-total">€0.00</strong></div>
+<form id="bar-order-form"><label for="bar-table">Delivery location</label><select id="bar-table" required><option value="">Select a table or room</option><optgroup label="Bar tables"><option value="Table 01">Table 01</option><option value="Table 02">Table 02</option><option value="Table 03">Table 03</option><option value="Table 04">Table 04</option><option value="Table 05">Table 05</option></optgroup><optgroup label="Hotel rooms"><option value="Room 01">Room 01</option><option value="Room 02">Room 02</option><option value="Room 03">Room 03</option><option value="Room 04">Room 04</option><option value="Room 05">Room 05</option><option value="Room 06">Room 06</option><option value="Room 07">Room 07</option><option value="Room 08">Room 08</option><option value="Room 09">Room 09</option><option value="Room 10">Room 10</option></optgroup></select><label for="bar-payment">Payment method</label><select id="bar-payment" required><option value="">Choose cash or card</option><option value="Cash">Cash</option><option value="Card">Card</option></select><label for="bar-note">Note to the bar <small>(optional)</small></label><textarea id="bar-note" rows="3" maxlength="500" placeholder="Special requests, allergies…"></textarea><button type="submit" class="bar-primary" id="bar-review" disabled>Review order ↗</button><p class="bar-demo-note">Demo ordering · Pay on delivery. No live order or payment is processed.</p></form><div id="bar-receipt" hidden aria-live="polite"><h3>Order note created.</h3><p>Your demo order is ready. It has not been sent to the bar.</p><pre id="bar-receipt-note"></pre><button type="button" id="bar-copy" class="bar-secondary">Copy order note</button><button type="button" id="bar-new" class="bar-primary">Start a new order</button><p id="bar-copy-status" role="status"></p></div></aside></div>
+<button type="button" id="bar-mobile-cart" class="bar-mobile-cart">View order · 0 items <strong>€0.00</strong></button>
+<dialog id="bar-confirm" class="bar-dialog"><form method="dialog"><button class="bar-dialog-close" value="cancel" aria-label="Close review">×</button></form><h2>Confirm your order</h2><p>Please review your delivery location, payment method and items before validating.</p><pre id="bar-review-note"></pre><div class="bar-dialog-actions"><button type="button" class="bar-secondary" id="bar-edit">Edit order</button><button type="button" class="bar-primary" id="bar-validate">Validate order</button></div><p class="bar-demo-note">Demo only — the order note will be generated locally.</p></dialog>
+</main><main id="celebrate-page" hidden><section class="celebration-hero" aria-labelledby="celebration-title"><img class="celebration-poster" src="assets/067297743abfb3.jpg" alt="" aria-hidden="true"><video id="celebration-bg" class="celebration-bg" muted loop playsinline preload="none" aria-hidden="true"><source src="assets/1bc0ec6d7d4b29.mp4" type="video/mp4"></video><header><button id="celebrate-menu" aria-controls="celebrate-nav" aria-expanded="false">☰ MENU</button><a class="logo header-monogram" href="#home" aria-label="ZOI Hotel"><span>ZOI</span><img src="assets/47d660eef94317.svg" alt=""><span>HOTEL</span></a><a href="#rooms">BOOK NOW</a><nav id="celebrate-nav"><a href="#story">Our story</a><a href="#rooms">Rooms</a><a href="#bar">Open bar</a><a href="#celebrate">Chapel & garden</a></nav></header><a class="celebrate-gallery-button" href="#gallery" id="zoi-gallery-button" aria-label="View celebration sample gallery"><span class="gallery-orbit" aria-hidden="true"><i><span></span><span></span><span></span><span></span></i></span><span>GALLERY</span></a><div class="celebration-copy"><h1 id="celebration-title"><span>Say yes to forever</span><span>beneath the Aegean sky.</span></h1></div>
+
+<div class="zoi-enquiry" id="zoi-enquiry">
+<div id="celebrate-enquiry" role="group" aria-label="Celebration enquiry">
+<section class="enq-step"><h2><label for="enq-name">Hi there! Who do we have the pleasure of speaking with?</label></h2><input id="enq-name" name="name" autocomplete="name" placeholder="Your full name" required></section>
+<section class="enq-step" hidden><h2><label for="enq-occasion">What are we celebrating?</label></h2><select id="enq-occasion" name="occasion" required><option value="" selected disabled>Choose your celebration</option><option>Wedding</option><option>Baptism</option><option>Anniversary</option><option>Private celebration</option><option>Other</option></select></section>
+<section class="enq-step" hidden><h2><label for="enq-date">When shall we make memories?</label></h2><input id="enq-date" name="date" type="date" required aria-label="Preferred celebration date"></section>
+<section class="enq-step" hidden><h2><label for="enq-catering">Would you like our help arranging food and drinks?</label></h2><select id="enq-catering" name="catering" required><option value="" selected disabled>Choose an option</option><option>Food &amp; drinks</option><option>Drinks only</option><option>Food only</option><option>No, thank you</option><option>Let's discuss</option></select></section>
+<section class="enq-step" hidden><h2><label for="enq-contact">How would you like to arrange your booking consultation?</label></h2><select id="enq-contact" name="contact" required><option value="" selected disabled>Choose how we connect</option><option>Email</option><option>Phone</option><option>In-person meeting</option></select></section>
+<section class="enq-step" hidden><h2><label id="enq-contact-label" for="enq-detail">Where may we reach you?</label></h2><input id="enq-detail" name="detail" type="email" placeholder="Your email address" autocomplete="email" required></section>
+<p id="enq-error" class="enq-error" role="alert" hidden></p>
+<div class="enq-actions"><button type="button" class="enq-forward" id="enq-forward">Continue →</button></div>
+</div>
+<div class="enq-thanks" id="enq-thanks" hidden aria-live="polite" tabindex="-1"><h2 id="enq-thanks-title">Thank you.</h2><p>Thank you for trusting us with one of life's most meaningful moments. We would be honoured to help you create a celebration to remember, and look forward to speaking with you soon.</p><p class="enq-demo">Preview only. Your enquiry has not been sent to ZOI.</p><button class="enq-restart" type="button" id="enq-restart">Start again</button></div>
+</div>
+<p class="celebration-caption">The chapel &amp; garden — weddings, baptisms and private events.</p><section class="zoi-gallery-page" id="zoi-gallery-page" aria-labelledby="gallery-title" hidden><div class="gallery-page-head"><a class="gallery-back" href="#celebrate">← Celebrate</a><h1 id="gallery-title">Gallery</h1></div><div class="zoi-gallery-photos" id="zoi-gallery-photos"><button type="button" aria-label="View wedding inspiration photograph 1"><img src="assets/f66086735b7894.webp" alt="Wedding inspiration photograph 1" loading="lazy" decoding="async"></button><button type="button" aria-label="View wedding inspiration photograph 2"><img src="assets/2217262d22f19c.webp" alt="Wedding inspiration photograph 2" loading="lazy" decoding="async"></button><button type="button" aria-label="View wedding inspiration photograph 3"><img src="assets/eb6c3d65546c2c.webp" alt="Wedding inspiration photograph 3" loading="lazy" decoding="async"></button><button type="button" aria-label="View wedding inspiration photograph 4"><img src="assets/3011f34431293a.webp" alt="Wedding inspiration photograph 4" loading="lazy" decoding="async"></button><button type="button" aria-label="View wedding inspiration photograph 5"><img src="assets/bdffcbdccdcec4.webp" alt="Wedding inspiration photograph 5" loading="lazy" decoding="async"></button><button type="button" aria-label="View wedding inspiration photograph 6"><img src="assets/9627b27cd2a6ca.webp" alt="Wedding inspiration photograph 6" loading="lazy" decoding="async"></button><button type="button" aria-label="View wedding inspiration photograph 7"><img src="assets/1eb6aa4fd6a841.webp" alt="Wedding inspiration photograph 7" loading="lazy" decoding="async"></button><button type="button" aria-label="View wedding inspiration photograph 8"><img src="assets/f0ebd0de26acc4.webp" alt="Wedding inspiration photograph 8" loading="lazy" decoding="async"></button><button type="button" aria-label="View wedding inspiration photograph 9"><img src="assets/db627dc28caaa8.webp" alt="Wedding inspiration photograph 9" loading="lazy" decoding="async"></button><button type="button" aria-label="View wedding inspiration photograph 10"><img src="assets/482c1b3e1e8651.webp" alt="Wedding inspiration photograph 10" loading="lazy" decoding="async"></button><button type="button" aria-label="View wedding inspiration photograph 11"><img src="assets/673f9683f99f1c.webp" alt="Wedding inspiration photograph 11" loading="lazy" decoding="async"></button><button type="button" aria-label="View wedding inspiration photograph 12"><img src="assets/66f80137c875e7.webp" alt="Wedding inspiration photograph 12" loading="lazy" decoding="async"></button></div><p class="gallery-note">Wedding inspiration &amp; sample photography.</p></section></section><div class="zoi-gallery-viewer" id="zoi-gallery-viewer" role="dialog" aria-modal="true" aria-label="Wedding inspiration photograph" hidden><button type="button" id="zoi-gallery-viewer-close" aria-label="Close photograph">×</button><button type="button" id="zoi-gallery-prev" aria-label="Previous photograph">‹</button><img id="zoi-gallery-large" alt=""><button type="button" id="zoi-gallery-next" aria-label="Next photograph">›</button></div>
+</main><script>
+// Standalone enquiry, using explicit button actions rather than native form submission.
+(()=>{
+const $=id=>document.getElementById(id),panel=$('celebrate-enquiry'),fields=[...panel.querySelectorAll('.enq-step')],date=$('enq-date');
+let step=0;
+const now=new Date();
+date.min=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+function error(message=''){$('enq-error').hidden=!message;$('enq-error').textContent=message;}
+function showStep(n){
+ step=n;fields.forEach((v,i)=>{v.hidden=i!==n;v.querySelector('input,select').disabled=i!==n});
+ $('enq-forward').textContent=n===5?'Submit':'Continue →';error();
+ if(n===5){const phone=$('enq-contact').value==='Phone',detail=$('enq-detail');detail.type=phone?'tel':'email';detail.autocomplete=phone?'tel':'email';detail.placeholder=phone?'Your phone number':'Your email address';$('enq-contact-label').textContent=phone?'What number may we reach you on?':$('enq-contact').value==='In-person meeting'?'Where may we email you to arrange your meeting?':'What email address may we reach you at?';}
+}
+function advance(){
+ const field=fields[step].querySelector('input,select');
+ if(!field.value.trim()||!field.validity.valid||(step===5&&field.type==='tel'&&field.value.replace(/\D/g,'').length<7)){
+ error(step===2?'Please choose a valid date.':'Please enter or select a valid answer.');field.focus();return;}
+ if(step<5){showStep(step+1);return;}
+ const first=$('enq-name').value.trim().split(/\s+/)[0];$('enq-thanks-title').textContent='Thank you, '+first+'.';panel.hidden=true;$('enq-thanks').hidden=false;$('enq-thanks').focus({preventScroll:true});
+}
+$('enq-forward').addEventListener('click',advance);
+panel.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.type!=='date'){e.preventDefault();advance();}});
+panel.addEventListener('input',()=>error());
+panel.addEventListener('change',()=>error());
+$('enq-restart').onclick=()=>{fields.forEach(section=>{section.querySelector('input,select').value='';});$('enq-thanks').hidden=true;panel.hidden=false;showStep(0);};
+showStep(0);
+})();
+</script><script>const menu=document.querySelector('#menu'),nav=document.querySelector('#nav');menu.onclick=()=>menu.setAttribute('aria-expanded',nav.classList.toggle('open'));nav.querySelectorAll('a').forEach(a=>a.onclick=()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')});document.querySelector('#booking').onsubmit=e=>{e.preventDefault();document.querySelector('#result').textContent=departure.value<=arrival.value?'Please select a later departure date.':'Dates selected. Live availability is not connected yet.'};
+const get=id=>document.getElementById(id);
+const images=["assets/848a9f70d77c29.jpg","assets/24a6bd5c3b6b81.jpg","assets/826346c8b16dc5.jpg","assets/9414e6adf103d5.jpg","assets/a82a5bac70e17e.jpg","assets/517b4bb0d2d139.jpg","assets/89300930b0f6a2.jpg","assets/7bf7dc76706456.jpg"];
+const weekdays=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+let preferred=new Set(), start='', end='', month=new Date(), isStay=false;
+month=new Date(month.getFullYear(),month.getMonth(),1);
+const today=new Date();today.setHours(0,0,0,0);
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function parse(v){const [y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d)}
+function plusDay(v){const d=parse(v);d.setDate(d.getDate()+1);return iso(d)}
+function nice(v){return v?parse(v).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):''}
+function nights(){return start&&end?Math.round((Date.parse(end)-Date.parse(start))/86400000):0}
+for(let i=1;i<=10;i++){let b=document.createElement('button');b.type='button';b.className='room-choice';b.dataset.room=i;b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','Select provisional Room '+i);b.innerHTML='<img loading="lazy" src="'+images[(i-1)%images.length]+'" alt="Illustrative hospitality design"><span class="room-label">Room '+String(i).padStart(2,'0')+'</span>';b.onclick=()=>{if(preferred.has(i)){preferred.delete(i)}else{if(preferred.size>=+get('stay-rooms').value){preferred.delete(preferred.values().next().value)}preferred.add(i)}refreshSelection();get('stay-result').textContent=''};get('room-gallery').append(b)}
+
+const demoBookings = Array.from({length:10},(_,i)=>({room:i+1,blocks:Array.from({length:15},(_,j)=>{
+  const m=new Date(today.getFullYear(),today.getMonth()+j,1);
+  const a=2+((i*3+j*5)%21);
+  const from=new Date(m.getFullYear(),m.getMonth(),a);
+  const to=new Date(m.getFullYear(),m.getMonth(),a+3+(i%3));
+  return {arrival:iso(from),departure:iso(to)}
+})}));
+function isAvailable(roomId,arrival,departure){
+  if(!arrival||!departure||departure<=arrival)return true;
+  const entry=demoBookings.find(r=>r.room===roomId);
+  return !entry?.blocks.some(b=>arrival<b.departure&&departure>b.arrival);
+}
+function availableRooms(){return demoBookings.filter(r=>isAvailable(r.room,start,end)).map(r=>r.room)}
+function updateAvailability(){
+  const valid=nights()>0, available=availableRooms();
+  for(const id of [...preferred])if(!available.includes(id))preferred.delete(id);
+  document.querySelectorAll('.room-choice').forEach(b=>{const show=available.includes(+b.dataset.room);b.hidden=!show;b.disabled=!show});
+  get('availability-heading').textContent=valid?available.length+' '+(available.length===1?'room':'rooms')+' available · Demo':'All 10 rooms';
+  get('availability-empty').hidden=available.length!==0;
+  refreshSelection();
+  const required=+get('stay-rooms').value;
+  get('stay-submit').disabled=valid&&available.length<required;
+  get('stay-submit').style.opacity=get('stay-submit').disabled?'.45':'1';if(get('stay-submit').disabled)get('selected-room').textContent='Only '+available.length+' rooms available in this demo. Select fewer rooms or change dates.';
+  return available;
+}
+
+function refreshSelection(){document.querySelectorAll('.room-choice').forEach(b=>b.setAttribute('aria-pressed',String(preferred.has(+b.dataset.room))));get('selected-room').textContent=preferred.size?'Preferred '+(preferred.size===1?'room: ':'rooms: ')+[...preferred].map(i=>String(i).padStart(2,'0')).join(', ')+'. Demo selection.':'Select a room from the gallery, or choose your dates first.'}
+function syncDates(){get('stay-in').min=iso(today);get('stay-in').value=start;get('stay-out').min=start?plusDay(start):iso(today);get('stay-out').value=end;get('stay-length').textContent=nights()>0?nights()+' '+(nights()===1?'night':'nights')+' in Paros':'Find your stay';get('date-summary').textContent=start&&end?nice(start)+' – '+nice(end):start?'Arrival: '+nice(start)+' · Select departure.':'Select your arrival and departure.';get('arrival').value=start;get('departure').value=end;updateAvailability()}
+function renderCalendar(){get('month-name').textContent=month.toLocaleDateString('en-GB',{month:'long',year:'numeric'});const grid=get('calendar-grid');grid.replaceChildren();let offset=(month.getDay()+6)%7;for(let i=0;i<offset;i++)grid.append(document.createElement('span'));let last=new Date(month.getFullYear(),month.getMonth()+1,0).getDate();for(let day=1;day<=last;day++){let d=new Date(month.getFullYear(),month.getMonth(),day),v=iso(d),b=document.createElement('button');b.type='button';b.textContent=day;b.disabled=d<today;b.setAttribute('aria-label',nice(v));if(v===start||v===end){b.classList.add('endpoint');b.setAttribute('aria-pressed','true')}else if(start&&end&&v>start&&v<end){b.classList.add('in-range')}b.onclick=()=>{if(!start||end||v<=start){start=v;end=''}else{end=v}syncDates();renderCalendar();get('stay-result').textContent=''};grid.append(b)}get('month-prev').disabled=month<=new Date(today.getFullYear(),today.getMonth(),1)}
+function moveMonth(n){month=new Date(month.getFullYear(),month.getMonth()+n,1);renderCalendar()}
+get('month-prev').onclick=()=>moveMonth(-1);get('month-next').onclick=()=>moveMonth(1);
+get('stay-in').onchange=e=>{start=e.target.value;if(start&&start<iso(today))start='';if(!start||end<=start)end='';if(start)month=new Date(parse(start).getFullYear(),parse(start).getMonth(),1);syncDates();renderCalendar();get('stay-result').textContent=''};
+get('stay-out').onchange=e=>{end=start&&e.target.value>start?e.target.value:'';syncDates();renderCalendar();get('stay-result').textContent=''};
+get('clear-dates').onclick=()=>{start=end='';syncDates();renderCalendar();get('stay-result').textContent=''};
+get('stay-rooms').onchange=()=>{while(preferred.size>+get('stay-rooms').value)preferred.delete([...preferred].pop());updateAvailability();get('stay-result').textContent=''};
+get('stay-guests').onchange=()=>get('stay-result').textContent='';
+get('stay-submit').onclick=()=>{const available=updateAvailability();get('stay-result').textContent=nights()>0?available.length+' rooms match these dates in the demo. '+(preferred.size?'Your preferred rooms: '+[...preferred].map(i=>String(i).padStart(2,'0')).join(', ')+'. ':'')+'No reservation has been made.':'Please select valid check-in and check-out dates.'};
+get('booking').onsubmit=e=>{e.preventDefault();if(get('departure').value<=get('arrival').value||get('arrival').value<iso(today)){get('result').textContent='Please select valid arrival and departure dates.';return}location.hash='rooms'};
+let lastPage='';
+function route(){const hash=location.hash;let show=hash==='#rooms',showBar=hash==='#bar',showGallery=hash==='#gallery',showCelebrate=hash==='#celebrate'||showGallery,next=show?'rooms':showBar?'bar':showGallery?'gallery':showCelebrate?'celebrate':'home';
+if(show&&!isStay){let a=get('arrival').value,d=get('departure').value;if(a&&a>=iso(today)){start=a;end=d>a?d:'';month=new Date(parse(a).getFullYear(),parse(a).getMonth(),1)}else{start=end=''}let picks=get('booking').querySelectorAll('select');get('stay-rooms').value=String(parseInt(picks[0].value)||1);get('stay-guests').value=String(parseInt(picks[1].value)||2);refreshSelection();syncDates();renderCalendar()}
+get('landing-page').hidden=next!=='home';get('stay-page').hidden=!show;get('bar-page').hidden=!showBar;get('celebrate-page').hidden=!showCelebrate;get('celebrate-page').classList.toggle('gallery-mode',showGallery);get('zoi-gallery-page').hidden=!showGallery;get('celebrate-page').querySelector('.celebration-hero').setAttribute('aria-labelledby',showGallery?'gallery-title':'celebration-title');const celebrationVideo=get('celebration-bg');if(showCelebrate&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){celebrationVideo.play().catch(()=>{});}else{celebrationVideo.pause();}
+document.title=show?'ZOI Hotel — Our Rooms':showBar?'ZOI Hotel — Unwind Menu':showGallery?'ZOI Hotel — Gallery':showCelebrate?'ZOI Hotel — Celebrate':'ZOI Hotel — Paros';
+if(next!=='home'){document.querySelectorAll('#landing-page video').forEach(v=>v.pause());if(lastPage!==next)window.scrollTo(0,0)}
+else if(lastPage&&lastPage!=='home'){get('home').querySelector('video').play().catch(()=>{});document.querySelector('.stay-card-video').play().catch(()=>{});document.querySelector('.unwind-card-video').play().catch(()=>{});document.querySelector('.celebrate-card-video').play().catch(()=>{});requestAnimationFrame(()=>{let target=get(hash.slice(1));if(target)target.scrollIntoView({behavior:'instant'});else window.scrollTo(0,0)})}
+if(!showBar&&get('bar-confirm').open)get('bar-confirm').close();isStay=show;lastPage=next;
+}
+
+const interiorMenu=document.getElementById('stay-menu'),interiorNav=document.getElementById('stay-nav-menu');
+interiorMenu.onclick=()=>interiorMenu.setAttribute('aria-expanded',interiorNav.classList.toggle('open'));
+interiorNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{interiorNav.classList.remove('open');interiorMenu.setAttribute('aria-expanded','false')}));
+document.getElementById('stay-book-now').onclick=e=>{e.preventDefault();document.querySelector('.booking-side').scrollIntoView({behavior:'smooth',block:'start'});document.getElementById('stay-in').focus({preventScroll:true})};
+
+
+
+
+const barCategories=[{"key":"brunch","title":"Breakfast & Brunch","items":[{"id":"brunch0","name":"Butter croissant","description":"Freshly baked, seasonal jam, butter","cents":450},{"id":"brunch1","name":"Greek yoghurt bowl","description":"Thyme honey, granola, seasonal fruit","cents":800},{"id":"brunch2","name":"Aegean avocado toast","description":"Sourdough, avocado, poached eggs, lemon","cents":1100},{"id":"brunch3","name":"Eggs Benedict","description":"Poached eggs, hollandaise, toasted brioche","cents":1200},{"id":"brunch4","name":"Pancakes","description":"Fresh berries, maple syrup","cents":1000},{"id":"brunch5","name":"Freddo cappuccino","description":"Double espresso, cold milk foam","cents":450}]},{"key":"food","title":"Food","items":[{"id":"food0","name":"Cycladic salad","description":"Tomato, cucumber, olives, feta, olive oil","cents":1100},{"id":"food1","name":"Tzatziki & pita","description":"Greek yoghurt, cucumber, garlic, warm pita","cents":700},{"id":"food2","name":"Mediterranean mezze","description":"Olives, hummus, grilled vegetables, bread","cents":1500},{"id":"food3","name":"Grilled halloumi","description":"Honey, lemon, herbs","cents":1200},{"id":"food4","name":"Chicken souvlaki","description":"Warm pita, salad, tzatziki","cents":1600},{"id":"food5","name":"Catch of the day","description":"Grilled fish, seasonal greens, lemon","cents":2300}]},{"key":"cocktails","title":"Cocktails","items":[{"id":"cocktails0","name":"Aegean Spritz","description":"Aperol, prosecco, soda, orange","cents":1200},{"id":"cocktails1","name":"Margarita","description":"Tequila, lime, triple sec, sea salt","cents":1300},{"id":"cocktails2","name":"Paros Sunset","description":"Gin, grapefruit, rosemary, tonic","cents":1300},{"id":"cocktails3","name":"Espresso Martini","description":"Vodka, coffee liqueur, espresso","cents":1300},{"id":"cocktails4","name":"Mojito","description":"White rum, lime, mint, soda","cents":1200},{"id":"cocktails5","name":"Island Bloom · Alcohol-free","description":"Lemon, hibiscus, mint, sparkling water","cents":900}]},{"key":"desserts","title":"Desserts","items":[{"id":"desserts0","name":"Greek yoghurt cheesecake","description":"Honey, berries, biscuit base","cents":900},{"id":"desserts1","name":"Chocolate mousse","description":"Dark chocolate, sea salt","cents":800},{"id":"desserts2","name":"Orange cake","description":"Traditional portokalopita, vanilla ice cream","cents":800},{"id":"desserts3","name":"Seasonal fruit","description":"Fresh fruit selected for the season","cents":700},{"id":"desserts4","name":"Affogato","description":"Vanilla ice cream, espresso","cents":600}]}];
+const itemById=new Map(barCategories.flatMap(c=>c.items.map(i=>[i.id,i])));
+let activeCategory='brunch',barCart=new Map(),barPending=null,barFinalized=false;
+const euro=c=>new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR'}).format(c/100);
+const barCount=()=>[...barCart.values()].reduce((n,q)=>n+q,0);
+const barTotal=()=>[...barCart].reduce((n,[id,q])=>n+itemById.get(id).cents*q,0);
+const node=(tag,cls,txt)=>{let el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el};
+function changeBar(id,delta){if(barFinalized)return;let q=Math.max(0,Math.min(99,(barCart.get(id)||0)+delta));if(q)barCart.set(id,q);else barCart.delete(id);renderBarCart();renderBarMenu()}
+function stepper(id,quantity){const wrap=node('div','bar-stepper'),minus=node('button','bar-minus','−'),count=node('span','',String(quantity)),plus=node('button','bar-plus','+');minus.type=plus.type='button';minus.disabled=quantity===0||barFinalized;plus.disabled=barFinalized;minus.setAttribute('aria-label','Remove '+itemById.get(id).name);plus.setAttribute('aria-label','Add '+itemById.get(id).name);minus.onclick=()=>changeBar(id,-1);plus.onclick=()=>changeBar(id,1);wrap.append(minus,count,plus);return wrap}
+function renderBarMenu(){let cat=barCategories.find(c=>c.key===activeCategory);get('bar-category-title').textContent=cat.title;document.querySelectorAll('.bar-categories button').forEach(b=>{let active=b.dataset.category===activeCategory;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});let box=get('bar-items');box.replaceChildren();cat.items.forEach(item=>{let row=node('article','bar-item'),info=node('div','bar-item-info'),name=node('h3','',item.name),desc=node('p','',item.description),price=node('strong','bar-price',euro(item.cents)),actions=node('div','bar-item-actions');info.append(name,desc);actions.append(price,stepper(item.id,barCart.get(item.id)||0));row.append(info,actions);box.append(row)})}
+function renderBarCart(){let box=get('bar-cart-items');box.replaceChildren();if(!barCart.size)box.append(node('p','bar-empty','Your cart is empty. Add something from the menu.'));for(let [id,q] of barCart){let item=itemById.get(id),row=node('div','bar-cart-row'),info=node('div','bar-cart-info');info.append(node('strong','',item.name),node('span','',euro(item.cents*q)));row.append(info,stepper(id,q));box.append(row)}let n=barCount();get('bar-cart-count').textContent=n;get('bar-total').textContent=euro(barTotal());get('bar-view-order').textContent='YOUR ORDER ('+n+')';get('bar-mobile-cart').replaceChildren(node('span','','View order · '+n+' '+(n===1?'item':'items')),node('strong','',euro(barTotal())));get('bar-review').disabled=!n||barFinalized;}
+document.querySelectorAll('.bar-categories button').forEach(b=>b.onclick=()=>{activeCategory=b.dataset.category;renderBarMenu()});
+function makeOrder(){let destination=get('bar-table').value,payment=get('bar-payment').value;if(!destination||!payment||!barCart.size)return null;return {destination,payment,items:[...barCart].map(([id,q])=>({...itemById.get(id),quantity:q})),total:barTotal(),note:get('bar-note').value.trim(),created:new Date().toISOString()}}
+function orderText(o){return 'ZOI · UNWIND — ORDER NOTE\nDelivery: '+o.destination+'\n\n'+o.items.map(i=>i.quantity+' × '+i.name+' — '+euro(i.cents*i.quantity)).join('\n')+'\n\nTotal: '+euro(o.total)+'\nPayment: '+o.payment+' (on delivery)'+(o.note?'\nNote: '+o.note:'')}
+get('bar-order-form').onsubmit=e=>{e.preventDefault();if(!e.target.reportValidity())return;barPending=makeOrder();if(!barPending)return;get('bar-review-note').textContent=orderText(barPending);get('bar-confirm').showModal()};
+get('bar-edit').onclick=()=>get('bar-confirm').close();
+get('bar-validate').onclick=()=>{if(!barPending||barFinalized)return;barFinalized=true;get('bar-confirm').close();get('bar-order-form').hidden=true;get('bar-receipt-note').textContent=orderText(barPending);get('bar-receipt').hidden=false;renderBarMenu();renderBarCart();try{localStorage.setItem('zoi-demo-last-bar-order',JSON.stringify(barPending))}catch(e){}get('bar-receipt').scrollIntoView({behavior:'smooth',block:'nearest'})};
+get('bar-copy').onclick=async()=>{let note=get('bar-receipt-note').textContent;try{await navigator.clipboard.writeText(note);get('bar-copy-status').textContent='Order note copied.'}catch(e){let selection=window.getSelection(),range=document.createRange();range.selectNodeContents(get('bar-receipt-note'));selection.removeAllRanges();selection.addRange(range);get('bar-copy-status').textContent='Order note selected. Copy it manually.'}};
+get('bar-new').onclick=()=>{barCart.clear();barPending=null;barFinalized=false;get('bar-order-form').reset();get('bar-order-form').hidden=false;get('bar-receipt').hidden=true;get('bar-copy-status').textContent='';renderBarMenu();renderBarCart()};
+function showBarCart(){get('bar-cart').scrollIntoView({behavior:'smooth',block:'start'})}
+get('bar-view-order').onclick=e=>{e.preventDefault();showBarCart()};get('bar-mobile-cart').onclick=showBarCart;
+const barToggle=get('bar-menu-toggle'),barNav=get('bar-nav-menu');barToggle.onclick=()=>barToggle.setAttribute('aria-expanded',barNav.classList.toggle('open'));barNav.querySelectorAll('a').forEach(a=>a.onclick=()=>{barNav.classList.remove('open');barToggle.setAttribute('aria-expanded','false')});
+renderBarMenu();renderBarCart();
+
+const celebrateMenu=get('celebrate-menu'),celebrateNav=get('celebrate-nav');celebrateMenu.onclick=()=>celebrateMenu.setAttribute('aria-expanded',celebrateNav.classList.toggle('open'));celebrateNav.querySelectorAll('a').forEach(a=>a.onclick=()=>{celebrateNav.classList.remove('open');celebrateMenu.setAttribute('aria-expanded','false')});
+
+
+window.addEventListener('hashchange',route);route();
+
+
+</script><script>
+(()=>{
+const $=id=>document.getElementById(id),viewer=$('zoi-gallery-viewer'),large=$('zoi-gallery-large'),items=[...$('zoi-gallery-photos').querySelectorAll('button')];let current=0,active=null;
+function display(n){current=(n+items.length)%items.length;const img=items[current].querySelector('img');large.src=img.src;large.alt=img.alt;}
+function open(i){active=items[i];display(i);viewer.hidden=false;$('zoi-gallery-viewer-close').focus();}
+function close(){viewer.hidden=true;large.removeAttribute('src');if(location.hash==='#gallery'&&active)active.focus();active=null;}
+items.forEach((b,i)=>b.onclick=()=>open(i));$('zoi-gallery-viewer-close').onclick=close;$('zoi-gallery-prev').onclick=()=>display(current-1);$('zoi-gallery-next').onclick=()=>display(current+1);viewer.onclick=e=>{if(e.target===viewer)close()};
+document.addEventListener('keydown',e=>{if(viewer.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')display(current-1);if(e.key==='ArrowRight')display(current+1);if(e.key==='Tab'){const buttons=[...viewer.querySelectorAll('button')];if(e.shiftKey&&document.activeElement===buttons[0]){e.preventDefault();buttons.at(-1).focus();}else if(!e.shiftKey&&document.activeElement===buttons.at(-1)){e.preventDefault();buttons[0].focus();}}});
+window.addEventListener('hashchange',()=>{if(location.hash!=='#gallery'&&!viewer.hidden)close()});
+})();
+</script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),dialog=$('zoi-contact-dialog'),brand=$('zoi-footer-brand');
+const icon=document.querySelector('#home .header-monogram img');
+if(icon){const small=icon.cloneNode(true);small.alt='';brand.insertBefore(small,brand.querySelector('span'));}
+['zoi-talk-link','zoi-talk-arrow','zoi-email-icon'].forEach(id=>$(id).onclick=()=>dialog.showModal());
+$('zoi-contact-close').onclick=()=>dialog.close();
+dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
+$('zoi-contact-send').onclick=()=>{const fields=['zoi-contact-name','zoi-contact-email','zoi-contact-message'].map($);const bad=fields.find(el=>!el.value.trim()||!el.validity.valid);if(bad){$('zoi-contact-status').textContent='Please complete all fields with valid information.';bad.focus();return;}$('zoi-contact-status').textContent='Thank you for getting in touch. This is a preview; no enquiry has been sent.';};
+window.addEventListener('hashchange',()=>{if(dialog.open)dialog.close()});
+})();
+</script>
+</body></html>
